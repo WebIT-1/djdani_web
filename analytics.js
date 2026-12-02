@@ -141,11 +141,11 @@ const ANALYTICS = {
     banner.setAttribute('aria-label', 'Preferințe cookie');
     banner.hidden = true;
     banner.innerHTML = `
-      <p><strong>Cookie-uri</strong> Folosesc cookie-uri ca să văd cum e folosit site-ul și cât de bine merg reclamele Google. Le activez doar cu acordul tău.</p>
+      <p><strong>Cookie-uri</strong> Acest site folosește cookie-uri pentru a-ți oferi o experiență mai bună. Poți accepta toate cookie-urile sau poți alege doar pe cele necesare.</p>
       <div class="cookie-options" hidden>
         <label><input type="checkbox" checked disabled> Necesare</label>
-        <label><input type="checkbox" name="analytics" checked> Statistici (Google Analytics)</label>
-        <label><input type="checkbox" name="ads" checked> Marketing (Google Ads)</label>
+        <label><input type="checkbox" name="analytics" checked> Statistici</label>
+        <label><input type="checkbox" name="ads" checked> Marketing</label>
       </div>
       <div class="cookie-actions">
         <button type="button" class="cookie-btn cookie-accept">Accept tot</button>
