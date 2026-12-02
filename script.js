@@ -82,6 +82,7 @@ if (form) {
     const formatted = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${data.get('date')}T12:00:00`));
     const message = ['Salut, Dani! Aș vrea să verific disponibilitatea pentru un eveniment.', '', `Nume: ${data.get('name')}`, `Telefon: ${data.get('phone')}`, `Eveniment: ${data.get('event')}`, `Data: ${formatted}`, `Locație: ${data.get('location')}`, data.get('message') ? `Detalii: ${data.get('message')}` : ''].filter(Boolean).join('\n');
     const url = `${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    window.trackLead?.({ eventType: data.get('event'), eventDate: data.get('date'), phone: data.get('phone') });
     // Unele browsere mobile blochează ferestrele noi: deschidem în aceeași filă
     if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
     status.hidden = false;

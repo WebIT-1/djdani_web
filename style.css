@@ -371,3 +371,23 @@ summary:focus-visible,
   /* punctele widgetului nu mai urmăresc poziția, așa că le ascundem */
   #reviews-widget-372 .reviews-widget__carousel-dots { display: none !important; }
 }
+
+/* ========================================
+   BANNER COOKIE
+======================================== */
+.cookie-banner{position:fixed;z-index:60;right:1.25rem;bottom:1.25rem;max-width:26rem;padding:1.35rem 1.4rem;background:var(--ink);color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:.84rem;line-height:1.6}
+.cookie-banner[hidden]{display:none}
+.cookie-banner p{margin:0 0 1rem;color:#cfced3}
+.cookie-banner strong{display:block;margin-bottom:.3rem;color:#fff;font-family:var(--mono);font-size:.66rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.cookie-options{display:grid;gap:.55rem;margin-bottom:1rem}
+.cookie-options[hidden]{display:none}
+.cookie-options label{display:flex;align-items:center;gap:.6rem;cursor:pointer}
+.cookie-options input{accent-color:var(--lime);width:1rem;height:1rem}
+.cookie-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.cookie-btn{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:.7rem 1rem;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.cookie-accept{border-color:var(--lime);background:var(--lime);color:var(--ink)}
+.cookie-btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.cookie-link,.cookie-settings-link{border:0;background:none;padding:0;color:inherit;font-size:.68rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cookie-link{margin-left:auto;color:#a5a5ac}
+.cookie-banner :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:600px){.cookie-banner{right:0;bottom:0;left:0;max-width:none;padding:1.2rem 6vw 1.4rem}}
