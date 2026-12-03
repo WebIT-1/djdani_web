@@ -16,8 +16,11 @@ const ANALYTICS = {
   const dataLayer = window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { dataLayer.push(arguments); };
 
-  // Consent Mode v2: totul refuzat implicit (obligatoriu în UE), setat ÎNAINTE de GTM.
+  // Consent Mode v2, setat ÎNAINTE de GTM.
+  // În SEE + Marea Britanie + Elveția totul e refuzat până la acord (GDPR);
+  // în restul lumii e acordat implicit. Bannerul apare oricum pentru toți.
   // Google modelează conversiile pentru vizitatorii care refuză.
+  const CONSENT_REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH'];
   gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
@@ -25,7 +28,16 @@ const ANALYTICS = {
     analytics_storage: 'denied',
     functionality_storage: 'granted',
     security_storage: 'granted',
-    wait_for_update: 500
+    wait_for_update: 500,
+    region: CONSENT_REGIONS
+  });
+  gtag('consent', 'default', {
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+    analytics_storage: 'granted',
+    functionality_storage: 'granted',
+    security_storage: 'granted'
   });
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', true); // păstrează gclid în link-urile interne fără cookie
