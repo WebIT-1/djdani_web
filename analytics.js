@@ -1,11 +1,14 @@
 /* ========================================
-   ANALYTICS: Google Tag Manager + Consent Mode v2
-   Site-ul doar trimite evenimente în dataLayer. Tag-urile GA4 și
+   ANALYTICS: Google Tag Manager + Consent Mode v2 + Meta Pixel
+   Site-ul trimite evenimente în dataLayer. Tag-urile GA4 și
    Google Ads se configurează în GTM (tagmanager.google.com).
+   Meta Pixel e încărcat direct de aici, doar cu acord pentru marketing.
 ======================================== */
 
 const ANALYTICS = {
   GTM_ID: 'GTM-NKC8LG4Q',
+  // Meta Events Manager → Surse de date → [pixel] → ID set de date (doar cifre)
+  META_PIXEL_ID: '860731067134772',
   // Valoare estimată a unui lead, ca Google Ads să poată optimiza pe valoare
   LEAD_VALUE: { 'Nuntă': 100, 'Botez': 60, 'Majorat': 60, 'Petrecere privată': 50, 'Eveniment corporate': 80, 'Alt eveniment': 40 },
   CURRENCY: 'EUR'
@@ -42,8 +45,38 @@ const ANALYTICS = {
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', true); // păstrează gclid în link-urile interne fără cookie
 
+  /* ---------- Meta (Facebook) Pixel: se încarcă doar după acord pentru marketing ---------- */
+
+  let metaLoaded = false;
+  const loadMetaPixel = () => {
+    if (!/^\d{10,20}$/.test(ANALYTICS.META_PIXEL_ID)) return;
+    if (metaLoaded) { window.fbq('consent', 'grant'); return; }
+    metaLoaded = true;
+    /* eslint-disable */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('init', ANALYTICS.META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  };
+  const revokeMetaPixel = () => { if (metaLoaded) window.fbq('consent', 'revoke'); };
+
+  // Evenimentele site-ului → evenimente standard Meta
+  const META_EVENTS = {
+    generate_lead: (p) => ['track', 'Lead', { value: p.value, currency: p.currency, content_category: p.event_type }],
+    phone_click: () => ['track', 'Contact', { content_name: 'telefon' }],
+    whatsapp_click: () => ['track', 'Contact', { content_name: 'whatsapp' }],
+    form_start: () => ['trackCustom', 'FormStart', {}],
+    booking_cta_click: (p) => ['trackCustom', 'BookingClick', { content_category: p.event_type, link_location: p.link_location }]
+  };
+  const sendToMeta = (name, params) => {
+    if (!metaLoaded || !META_EVENTS[name]) return;
+    const [method, event, data] = META_EVENTS[name](params);
+    window.fbq(method, event, data);
+  };
+
   const readConsent = () => { try { return JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch { return null; } };
   const applyConsent = (choice) => {
+    if (choice.ads) loadMetaPixel(); else revokeMetaPixel();
     const ads = choice.ads ? 'granted' : 'denied';
     gtag('consent', 'update', {
       analytics_storage: choice.analytics ? 'granted' : 'denied',
@@ -71,7 +104,10 @@ const ANALYTICS = {
 
   /* ---------- Trimiterea evenimentelor ---------- */
 
-  const track = (name, params = {}) => dataLayer.push({ event: name, page_type: pageType(), ...params });
+  const track = (name, params = {}) => {
+    dataLayer.push({ event: name, page_type: pageType(), ...params });
+    sendToMeta(name, params);
+  };
 
   // Telefon în format E.164 (+40...) pentru Enhanced Conversions (tag-ul Google Ads îl criptează SHA-256)
   const toE164 = (raw) => {
