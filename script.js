@@ -82,9 +82,15 @@ if (form) {
     const formatted = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${data.get('date')}T12:00:00`));
     const message = ['Salut, Dani! Aș vrea să verific disponibilitatea pentru un eveniment.', '', `Nume: ${data.get('name')}`, `Telefon: ${data.get('phone')}`, `Eveniment: ${data.get('event')}`, `Data: ${formatted}`, `Locație: ${data.get('location')}`, data.get('message') ? `Detalii: ${data.get('message')}` : ''].filter(Boolean).join('\n');
     const url = `${WHATSAPP}?text=${encodeURIComponent(message)}`;
-    window.trackLead?.({ eventType: data.get('event'), eventDate: data.get('date'), phone: data.get('phone') });
-    // Unele browsere mobile blochează ferestrele noi: deschidem în aceeași filă
-    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
+    // Fila nouă se deschide imediat (altfel browserul o blochează). Fără 'noopener' în
+    // window.open, care întoarce mereu null; tăiem legătura cu pagina manual.
+    const popup = window.open(url, '_blank');
+    if (popup) popup.opener = null;
+    // Unele browsere mobile blochează ferestrele noi: deschidem în aceeași filă,
+    // după ce pleacă conversia
+    const openHere = popup ? null : () => { window.location.href = url; };
+    if (window.trackLead) window.trackLead({ eventType: data.get('event'), eventDate: data.get('date'), phone: data.get('phone'), onDone: openHere });
+    else openHere?.();
     status.hidden = false;
     status.innerHTML = `Am deschis WhatsApp. Nu s-a deschis? <a href="${url}" target="_blank" rel="noreferrer">Încearcă din nou</a> sau sună la <a href="tel:+40731390536">0731 390 536</a>.`;
   });

@@ -119,17 +119,32 @@ const ANALYTICS = {
   };
 
   // Apelat din script.js după ce formularul a trecut validarea
-  window.trackLead = ({ eventType, eventDate, phone }) => {
+  // onDone: navigarea spre WhatsApp, amânată până pleacă conversia (max. 2 s)
+  window.trackLead = ({ eventType, eventDate, phone, onDone }) => {
     const value = ANALYTICS.LEAD_VALUE[eventType] ?? 40;
     const daysUntil = eventDate ? Math.round((new Date(`${eventDate}T12:00:00`) - new Date()) / 86400000) : undefined;
+    const tel = toE164(phone);
     track('generate_lead', {
       lead_source: 'formular_whatsapp',
       event_type: eventType,
       days_until_event: daysUntil,
       value,
       currency: ANALYTICS.CURRENCY,
-      user_data: { phone_number: toE164(phone) } // doar pentru Enhanced Conversions, nu-l trimite în GA4
+      user_data: { phone_number: tel } // doar pentru Enhanced Conversions, nu-l trimite în GA4
     });
+
+    // Google Ads: conversia „Cerere ofertă” (eveniment de Google tag)
+    let done = false;
+    const finish = () => { if (!done) { done = true; onDone?.(); } };
+    if (tel) gtag('set', 'user_data', { phone_number: tel });
+    gtag('event', 'conversion_event_request_quote', {
+      value,
+      currency: ANALYTICS.CURRENCY,
+      event_type: eventType,
+      event_callback: finish,
+      event_timeout: 2000
+    });
+    setTimeout(finish, 2200); // dacă Google e blocat (ad blocker), callback-ul nu vine niciodată
   };
 
   /* ---------- Click-uri: telefon, WhatsApp, Instagram, CTA ---------- */
