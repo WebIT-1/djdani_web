@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /Media%20danieldinca_pfa/
+
+Sitemap: https://djdani.ro/sitemap.xml
