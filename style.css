@@ -425,7 +425,7 @@ summary:focus-visible,
 
 /* Mesaj vocal în stil WhatsApp (recenzii audio) */
 .voice-chat{margin:1.5rem 0 2rem;padding:1.6rem 1.2rem;background:#efeae2;border-radius:.4rem}
-.voice-note{position:relative;display:flex;align-items:center;gap:.9rem;max-width:26rem;padding:.7rem .9rem .5rem .7rem;background:#fff;border-radius:0 .6rem .6rem .6rem;box-shadow:0 1px .5px rgba(11,20,26,.13);color:#111b21}
+.voice-note{position:relative;display:flex;align-items:flex-start;gap:.9rem;max-width:28rem;padding:.7rem .9rem .5rem .7rem;background:#fff;border-radius:0 .6rem .6rem .6rem;box-shadow:0 1px .5px rgba(11,20,26,.13);color:#111b21}
 .voice-note:before{position:absolute;top:0;left:-.5rem;border-top:0 solid transparent;border-right:.5rem solid #fff;border-bottom:.6rem solid transparent;content:""}
 .voice-avatar{position:relative;flex:0 0 3.3rem;width:3.3rem;height:3.3rem}
 .voice-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
@@ -446,12 +446,6 @@ summary:focus-visible,
 .voice-meta{display:flex;justify-content:space-between;margin:.15rem 0 0 2.8rem!important;color:#667781;font-size:.68rem!important;line-height:1.2!important}
 .voice-ticks{color:#53bdeb;letter-spacing:-.25em}
 @media(max-width:600px){.voice-chat{padding:1.2rem .7rem}.voice-note{gap:.7rem}.voice-avatar{flex-basis:2.9rem;width:2.9rem;height:2.9rem}}
-.voice-quote{margin:-.5rem 0 2.5rem;padding:2rem 2rem 1.6rem;background:#fff;border-left:3px solid var(--pink)}
-.voice-quote-stars{margin:0 0 .8rem!important;color:#f5b50a;font-size:1.05rem!important;letter-spacing:.12em}
-.voice-quote blockquote{margin:0}
-.voice-quote blockquote p{margin:0!important;font-family:var(--display);font-size:clamp(1.45rem,2.6vw,1.95rem)!important;font-style:italic;font-weight:500;letter-spacing:-.03em;line-height:1.25!important}
-.voice-quote figcaption{display:flex;align-items:center;gap:.8rem;margin-top:1.3rem}
-.voice-quote figcaption img{display:block;width:2.6rem;height:2.6rem;border-radius:50%;object-fit:cover}
-.voice-quote figcaption span{display:grid;color:var(--muted);font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase}
-.voice-quote figcaption strong{color:var(--ink);font-family:var(--sans);font-size:.92rem;letter-spacing:0;text-transform:none}
-@media(max-width:600px){.voice-quote{padding:1.5rem 1.3rem 1.3rem}}
+.voice-transcript{margin:.55rem 0 .2rem;padding-top:.55rem;border-top:1px solid #e9edef}
+.voice-transcript p{margin:0!important;color:#3b4a54;font-size:.84rem!important;font-style:italic;line-height:1.5!important}
+.voice-avatar{margin-top:.45rem}
