@@ -79,7 +79,6 @@ const block = `${START}
           <ul class="g-review-list">
           ${cards}
           </ul>
-          <p class="g-reviews-source">Recenzii preluate automat de pe Google</p>
         </div>
         ${END}`;
 

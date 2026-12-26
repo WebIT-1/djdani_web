@@ -62,6 +62,63 @@ if (reviewsWidget) {
 }
 
 /* ========================================
+   RECENZII GOOGLE: slider automat + săgeți
+   Swipe-ul pe telefon e nativ (scroll-snap). Autoplay-ul se oprește cât
+   timp vizitatorul interacționează, când secțiunea nu e pe ecran și dacă
+   sistemul cere mișcare redusă.
+======================================== */
+
+document.querySelectorAll('.g-reviews').forEach((root) => {
+  const list = root.querySelector('.g-review-list');
+  const cards = [...list.children];
+  if (cards.length < 2) return;
+
+  const nav = document.createElement('div');
+  nav.className = 'g-reviews-nav';
+  nav.innerHTML = '<button type="button" aria-label="Recenzia anterioară">←</button><button type="button" aria-label="Recenzia următoare">→</button><span class="g-reviews-count" aria-live="polite"></span>';
+  list.after(nav);
+  const [prev, next] = nav.querySelectorAll('button');
+  const counter = nav.querySelector('.g-reviews-count');
+  list.setAttribute('aria-roledescription', 'carusel');
+
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const current = () => Math.round(list.scrollLeft / step());
+  const perView = () => Math.max(1, Math.round(list.clientWidth / step()));
+  const lastIndex = () => Math.max(0, cards.length - perView());
+  const goTo = (index) => {
+    const target = index > lastIndex() ? 0 : index < 0 ? lastIndex() : index;
+    list.scrollTo({ left: target * step() });
+  };
+  const update = () => { counter.textContent = `${Math.min(current() + perView(), cards.length)} / ${cards.length}`; };
+
+  prev.addEventListener('click', () => { goTo(current() - 1); restart(); });
+  next.addEventListener('click', () => { goTo(current() + 1); restart(); });
+  list.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null, paused = false, visible = false;
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => { stop(); if (!reduced && visible && !paused && !document.hidden) timer = setInterval(() => goTo(current() + 1), 5000); };
+  const restart = () => start();
+  const pause = () => { paused = true; stop(); };
+  const resume = () => { paused = false; start(); };
+
+  // Doar mouse-ul real și focusul de la tastatură opresc autoplay-ul (un tap pe săgeată nu)
+  root.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') pause(); });
+  root.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') resume(); });
+  root.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible')) pause(); });
+  root.addEventListener('focusout', () => { if (!root.matches(':hover')) resume(); });
+  // Pe telefon: după un swipe, autoplay-ul repornește după câteva secunde
+  let touchTimer;
+  list.addEventListener('touchstart', () => { clearTimeout(touchTimer); pause(); }, { passive: true });
+  list.addEventListener('touchend', () => { touchTimer = setTimeout(resume, 4000); }, { passive: true });
+  document.addEventListener('visibilitychange', start);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }, { threshold: 0.4 }).observe(root);
+});
+
+/* ========================================
    FORMULAR BOOKING → WHATSAPP
 ======================================== */
 

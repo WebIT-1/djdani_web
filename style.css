@@ -396,18 +396,26 @@ summary:focus-visible,
 /* ========================================
    RECENZII GOOGLE (generate de scripts/update-google-reviews.mjs)
 ======================================== */
-.g-reviews{display:grid;gap:1.4rem;width:100%;min-width:0;color:var(--ink)}
+.g-reviews{--gold:#f5b50a;display:grid;gap:1.4rem;width:100%;min-width:0;color:var(--ink)}
 .g-reviews-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;margin:0;font-size:.85rem}
 .g-reviews-summary strong{font-family:var(--display);font-size:2.4rem;line-height:1;letter-spacing:-.05em}
-.g-reviews-summary span{color:var(--pink);letter-spacing:.1em}
+.g-reviews-summary span{color:var(--gold);font-size:1.05rem;letter-spacing:.1em}
 .g-reviews-summary a{text-decoration:underline;text-underline-offset:.2em}
-.g-review-list{display:flex;gap:1rem;margin:0;padding:0 0 .6rem;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.g-review{flex:0 0 min(22rem,86%);display:flex;flex-direction:column;gap:.9rem;padding:1.5rem;background:#fff;scroll-snap-align:start}
-.g-review-stars{margin:0;color:var(--pink);letter-spacing:.12em}
-.g-review blockquote{flex:1;margin:0;font-size:.92rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.g-review-list{display:flex;gap:1rem;margin:0;padding:0;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.g-review-list::-webkit-scrollbar{display:none}
+.g-review{flex:0 0 calc((100% - 1rem)/2);display:flex;flex-direction:column;gap:.9rem;min-width:0;padding:1.5rem;background:#fff;scroll-snap-align:start}
+.g-review-stars{margin:0;color:var(--gold);font-size:1.05rem;letter-spacing:.12em}
+.g-review blockquote{flex:1;margin:0;font-size:.92rem;line-height:1.65;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
 .g-review-meta{margin:0;color:var(--muted);font-family:var(--mono);font-size:.64rem;letter-spacing:.04em}
 .g-review-meta strong{color:var(--ink);font-family:var(--sans);font-size:.8rem;letter-spacing:0}
-.g-reviews-source{margin:0;color:var(--muted);font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase}
+.g-reviews-nav{display:flex;align-items:center;gap:.6rem}
+.g-reviews-nav button{display:grid;place-items:center;width:2.9rem;height:2.9rem;border:1px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);font-size:1.1rem;cursor:pointer;transition:background .2s,color .2s}
+.g-reviews-nav button:hover{background:var(--ink);color:#fff}
+.g-reviews-nav button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.g-reviews-count{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:.66rem;letter-spacing:.06em}
+@media(max-width:1100px){.g-review{flex-basis:100%}}
+@media(max-width:600px){.g-review{padding:1.25rem}.g-reviews-nav button{width:2.6rem;height:2.6rem}}
+@media(prefers-reduced-motion:reduce){.g-review-list{scroll-behavior:auto}}
 
 /* Pagini articol: galerie video și fotografie */
 .article-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.5rem 0}
@@ -415,3 +423,4 @@ summary:focus-visible,
 .article-figure img{display:block;width:100%;max-width:30rem;height:auto}
 .article-figure figcaption{margin-top:.7rem;color:var(--muted);font-size:.82rem}
 @media(max-width:600px){.article-gallery{grid-template-columns:repeat(2,1fr);gap:.5rem}}
+@media(max-width:850px){.youtube-set{grid-template-columns:1fr;gap:2.5rem}.youtube-set>*{min-width:0}}
