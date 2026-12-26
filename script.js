@@ -119,6 +119,50 @@ document.querySelectorAll('.g-reviews').forEach((root) => {
 });
 
 /* ========================================
+   MESAJE VOCALE (recenzii audio în stil WhatsApp)
+======================================== */
+
+document.querySelectorAll('[data-voice]').forEach((note) => {
+  const audio = note.querySelector('audio');
+  const button = note.querySelector('.voice-play');
+  const wave = note.querySelector('.voice-wave');
+  const bars = [...wave.children];
+  const time = note.querySelector('.voice-time');
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const total = () => (Number.isFinite(audio.duration) ? audio.duration : 9);
+
+  const render = () => {
+    const ratio = audio.currentTime / total();
+    bars.forEach((bar, i) => bar.classList.toggle('on', i / bars.length < ratio));
+    time.textContent = fmt(audio.currentTime > 0 ? audio.currentTime : total());
+    wave.setAttribute('aria-valuenow', String(Math.round(audio.currentTime)));
+    wave.setAttribute('aria-valuemax', String(Math.round(total())));
+  };
+  const seek = (ratio) => { audio.currentTime = Math.min(Math.max(ratio, 0), 0.999) * total(); render(); };
+
+  button.addEventListener('click', () => {
+    if (audio.paused) {
+      document.querySelectorAll('[data-voice] audio').forEach((other) => { if (other !== audio) other.pause(); });
+      audio.play().catch(() => {});
+    } else audio.pause();
+  });
+  audio.addEventListener('play', () => { note.classList.add('playing'); button.setAttribute('aria-label', 'Pauză'); });
+  audio.addEventListener('pause', () => { note.classList.remove('playing'); button.setAttribute('aria-label', 'Ascultă mesajul vocal'); });
+  audio.addEventListener('timeupdate', render);
+  audio.addEventListener('loadedmetadata', render);
+  audio.addEventListener('ended', () => { audio.currentTime = 0; render(); });
+  wave.addEventListener('click', (event) => {
+    const box = wave.getBoundingClientRect();
+    seek((event.clientX - box.left) / box.width);
+    if (audio.paused) button.click();
+  });
+  wave.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); seek((audio.currentTime + (event.key === 'ArrowRight' ? 1 : -1)) / total()); }
+    if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); button.click(); }
+  });
+});
+
+/* ========================================
    FORMULAR BOOKING → WHATSAPP
 ======================================== */
 

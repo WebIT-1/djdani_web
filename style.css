@@ -422,3 +422,27 @@ summary:focus-visible,
 @media(max-width:600px){.article-gallery{grid-template-columns:repeat(2,1fr);gap:.5rem}}
 @media(max-width:850px){.youtube-set{grid-template-columns:1fr;gap:2.5rem}.youtube-set>*{min-width:0}}
 .faq details p a{color:var(--lime);text-decoration:underline;text-underline-offset:.2em}
+
+/* Mesaj vocal în stil WhatsApp (recenzii audio) */
+.voice-chat{margin:1.5rem 0 2rem;padding:1.6rem 1.2rem;background:#efeae2;border-radius:.4rem}
+.voice-note{position:relative;display:flex;align-items:center;gap:.9rem;max-width:26rem;padding:.7rem .9rem .5rem .7rem;background:#fff;border-radius:0 .6rem .6rem .6rem;box-shadow:0 1px .5px rgba(11,20,26,.13);color:#111b21}
+.voice-note:before{position:absolute;top:0;left:-.5rem;border-top:0 solid transparent;border-right:.5rem solid #fff;border-bottom:.6rem solid transparent;content:""}
+.voice-avatar{position:relative;flex:0 0 3.3rem;width:3.3rem;height:3.3rem}
+.voice-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.voice-mic{position:absolute;right:-.2rem;bottom:-.1rem;display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:#fff}
+.voice-mic svg{width:.95rem;height:.95rem;fill:#00a884}
+.voice-body{flex:1;min-width:0}
+.voice-name{margin:0 0 .15rem!important;color:#00a884;font-size:.82rem!important;font-weight:700;line-height:1.3!important}
+.voice-name span{color:#667781;font-weight:400}
+.voice-player{display:flex;align-items:center;gap:.6rem}
+.voice-play{display:grid;place-items:center;flex:0 0 2.2rem;width:2.2rem;height:2.2rem;border:0;padding:0;background:none;color:#54656f;cursor:pointer}
+.voice-play svg{width:1.9rem;height:1.9rem;fill:currentColor}
+.voice-play .i-pause,.voice-note.playing .voice-play .i-play{display:none}
+.voice-note.playing .voice-play .i-pause{display:block}
+.voice-play:focus-visible,.voice-wave:focus-visible{outline:2px solid #00a884;outline-offset:2px;border-radius:.3rem}
+.voice-wave{display:flex;flex:1;align-items:center;gap:2px;height:2rem;cursor:pointer}
+.voice-wave i{flex:1;min-width:2px;max-width:4px;height:var(--h);border-radius:2px;background:#c5cbcf;transition:background .15s}
+.voice-wave i.on{background:#00a884}
+.voice-meta{display:flex;justify-content:space-between;margin:.15rem 0 0 2.8rem!important;color:#667781;font-size:.68rem!important;line-height:1.2!important}
+.voice-ticks{color:#53bdeb;letter-spacing:-.25em}
+@media(max-width:600px){.voice-chat{padding:1.2rem .7rem}.voice-note{gap:.7rem}.voice-avatar{flex-basis:2.9rem;width:2.9rem;height:2.9rem}}
