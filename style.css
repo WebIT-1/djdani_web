@@ -419,8 +419,5 @@ summary:focus-visible,
 
 /* Pagini articol: galerie video și fotografie */
 .article-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.5rem 0}
-.article-figure{margin:2.5rem 0}
-.article-figure img{display:block;width:100%;max-width:30rem;height:auto}
-.article-figure figcaption{margin-top:.7rem;color:var(--muted);font-size:.82rem}
 @media(max-width:600px){.article-gallery{grid-template-columns:repeat(2,1fr);gap:.5rem}}
 @media(max-width:850px){.youtube-set{grid-template-columns:1fr;gap:2.5rem}.youtube-set>*{min-width:0}}
