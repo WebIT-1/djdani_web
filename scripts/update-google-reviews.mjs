@@ -42,6 +42,10 @@ for (let page = 0; page < MAX_PAGES; page++) {
   token = body.serpapi_pagination?.next_page_token;
   if (!token) break;
 }
+// Siguranță: nu publicăm niciodată recenziile altui profil.
+const EXPECTED = (process.env.GOOGLE_PLACE_NAME || 'DJ Dani Events').toLowerCase();
+if (!info.title?.toLowerCase().includes(EXPECTED)) throw new Error(`Profilul găsit („${info.title}”) nu este „${EXPECTED}”. Nu modific site-ul.`);
+console.log(`Profil: ${info.title}, ${info.rating} din ${info.reviews} recenzii.`);
 if (token) console.log(`Atenție: m-am oprit după ${MAX_PAGES} pagini; mai sunt recenzii.`);
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
